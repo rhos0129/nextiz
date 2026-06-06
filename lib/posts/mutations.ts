@@ -1,12 +1,10 @@
 import { createSupabaseClient } from "@/lib/supabase/client";
-import type { CreatePostInput, PostDetail } from "@/lib/types/post";
+import type { PostDetail, PostInput } from "@/lib/types/post";
 
 const POST_DETAIL_COLUMNS = "id, title, content, created_at";
 
 /** Supabase posts 테이블에 새 게시글을 생성합니다. */
-export async function createPost(
-  input: CreatePostInput,
-): Promise<PostDetail> {
+export async function createPost(input: PostInput): Promise<PostDetail> {
   const supabaseClient = createSupabaseClient();
 
   // LEARN: PostgreSQL의 RETURNING 문법을 활용한 단일 쿼리
@@ -19,6 +17,31 @@ export async function createPost(
       title: input.title,
       content: input.content,
     })
+    .select(POST_DETAIL_COLUMNS)
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data;
+}
+
+/** Supabase posts 테이블의 게시글을 수정하고 updated_at을 갱신합니다. */
+export async function updatePost(
+  postId: string,
+  input: PostInput,
+): Promise<PostDetail> {
+  const supabaseClient = createSupabaseClient();
+
+  const { data, error } = await supabaseClient
+    .from("posts")
+    .update({
+      title: input.title,
+      content: input.content,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", postId)
     .select(POST_DETAIL_COLUMNS)
     .single();
 

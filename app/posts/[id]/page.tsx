@@ -26,9 +26,17 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
 
       <article className="rounded-lg border border-zinc-200 bg-white p-6">
         <header className="mb-6 border-b border-zinc-100 pb-4">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
-            {postDetail.title}
-          </h1>
+          <div className="flex items-start justify-between gap-4">
+            <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
+              {postDetail.title}
+            </h1>
+            <Link
+              href={`/posts/${postId}/edit`}
+              className="shrink-0 rounded-md border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+            >
+              수정
+            </Link>
+          </div>
           <time
             dateTime={postDetail.created_at}
             className="mt-2 block text-sm text-zinc-500"
