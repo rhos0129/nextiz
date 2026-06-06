@@ -20,10 +20,12 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-6 py-12">
 
-      // LEARN: Next.js의 '파일 시스템 기반 라우팅(File-system Based Routing)' 원리
-      // 별도의 라우터 설정 없이 'app' 폴더 안의 디렉터리 구조가 그대로 웹사이트의 주소(URL)가 되는 방식
-      // 폴더명에 대괄호를 사용한 '[id]'는 주소창에 들어오는 임의의 변하는 값을 낚아채는 '동적 라우팅' 공간을 의미
-      // 동적 폴더 내부에는 반드시 'page.tsx'가 존재해야 Next.js가 접근 가능한 진짜 화면으로 인식함
+      {/* 
+      LEARN: Next.js의 '파일 시스템 기반 라우팅(File-system Based Routing)' 원리
+      별도의 라우터 설정 없이 'app' 폴더 안의 디렉터리 구조가 그대로 웹사이트의 주소(URL)가 되는 방식
+      폴더명에 대괄호를 사용한 '[id]'는 주소창에 들어오는 임의의 변하는 값을 낚아채는 '동적 라우팅' 공간을 의미
+      동적 폴더 내부에는 반드시 'page.tsx'가 존재해야 Next.js가 접근 가능한 진짜 화면으로 인식함 
+      */}
       <Link
         href={`/posts/${postId}`}
         className="mb-6 inline-block text-sm text-zinc-500 transition-colors hover:text-zinc-900"
