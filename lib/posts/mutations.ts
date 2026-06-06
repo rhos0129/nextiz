@@ -51,3 +51,14 @@ export async function updatePost(
 
   return data;
 }
+
+/** Supabase posts 테이블에서 게시글을 삭제합니다. */
+export async function deletePost(postId: string): Promise<void> {
+  const supabaseClient = createSupabaseClient();
+
+  const { error } = await supabaseClient.from("posts").delete().eq("id", postId);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}

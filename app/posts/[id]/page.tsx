@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { deletePostAction } from "@/lib/posts/actions";
 import { getPostDetailById } from "@/lib/posts/queries";
 import { formatDateTime } from "@/lib/utils/format-datetime";
 
@@ -30,12 +31,23 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
             <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
               {postDetail.title}
             </h1>
-            <Link
-              href={`/posts/${postId}/edit`}
-              className="shrink-0 rounded-md border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
-            >
-              수정
-            </Link>
+            <div className="flex shrink-0 items-center gap-2">
+              <Link
+                href={`/posts/${postId}/edit`}
+                className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+              >
+                수정
+              </Link>
+              <form action={deletePostAction}>
+                <input type="hidden" name="postId" value={postId} />
+                <button
+                  type="submit"
+                  className="rounded-md border border-red-300 px-3 py-1.5 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+                >
+                  삭제
+                </button>
+              </form>
+            </div>
           </div>
           <time
             dateTime={postDetail.created_at}

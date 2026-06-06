@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { createPost, updatePost } from "@/lib/posts/mutations";
+import { createPost, deletePost, updatePost } from "@/lib/posts/mutations";
 
 /** 글 작성 폼을 처리하고 생성된 게시글 상세 페이지로 이동합니다. */
 export async function createPostAction(formData: FormData) {
@@ -42,4 +42,17 @@ export async function updatePostAction(formData: FormData) {
   const postDetail = await updatePost(postId, { title, content });
 
   redirect(`/posts/${postDetail.id}`);
+}
+
+/** 게시글을 삭제하고 목록 페이지로 이동합니다. */
+export async function deletePostAction(formData: FormData) {
+  const postId = formData.get("postId")?.toString() ?? "";
+
+  if (!postId) {
+    throw new Error("게시글 ID가 없습니다.");
+  }
+
+  await deletePost(postId);
+
+  redirect("/posts");
 }
