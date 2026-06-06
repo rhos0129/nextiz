@@ -9,3 +9,5 @@ export type Post = {
 export type PostListItem = Pick<Post, "id" | "title" | "created_at">;
 
 export type PostDetail = Pick<Post, "id" | "title" | "content" | "created_at">;
+
+export type CreatePostInput = Pick<Post, "title" | "content">;

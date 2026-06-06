@@ -1,0 +1,30 @@
+import { createSupabaseClient } from "@/lib/supabase/client";
+import type { CreatePostInput, PostDetail } from "@/lib/types/post";
+
+const POST_DETAIL_COLUMNS = "id, title, content, created_at";
+
+/** Supabase posts 테이블에 새 게시글을 생성합니다. */
+export async function createPost(
+  input: CreatePostInput,
+): Promise<PostDetail> {
+  const supabaseClient = createSupabaseClient();
+
+  // LEARN: PostgreSQL의 RETURNING 문법을 활용한 단일 쿼리
+  // insert, select 쿼리를 두번 실행하는 것이 아니라 한 번에 실행하여 네트워크 요청을 1회로 최적화
+  // 내부적으로 DB가 데이터를 삽입하자마자 그 결과를 바로 리턴하는 구조
+  // 네트워크 요청을 1회로 최적화하여 생성된 ID 기반의 상세 페이지 이동 처리 속도 개선
+  const { data, error } = await supabaseClient
+    .from("posts")
+    .insert({
+      title: input.title,
+      content: input.content,
+    })
+    .select(POST_DETAIL_COLUMNS)
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data;
+}

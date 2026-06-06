@@ -7,9 +7,17 @@ export default async function PostListPage() {
 
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-6 py-12">
-      <h1 className="mb-8 text-2xl font-semibold tracking-tight text-zinc-900">
-        Posts
-      </h1>
+      <div className="mb-8 flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
+          Posts
+        </h1>
+        <Link
+          href="/posts/new"
+          className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700"
+        >
+          글 작성
+        </Link>
+      </div>
 
       {postListItems.length === 0 ? (
         <p className="text-zinc-500">게시글이 없습니다.</p>
