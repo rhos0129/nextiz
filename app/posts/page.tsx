@@ -9,7 +9,7 @@ export default async function PostListPage() {
     <main className="mx-auto min-h-screen max-w-2xl px-6 py-12">
       <div className="mb-8 flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
-          Posts
+          Nextiz
         </h1>
         <Link
           href="/posts/new"
